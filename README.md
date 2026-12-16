@@ -1,5 +1,7 @@
 # bedropldn-windows-esp32
 
+English | [日本語](README.ja.md)
+
 A Windows + ESP32-S3 bedROP LDN host (prototype).
 
 It replaces bedROPldn's Linux + injection-capable Wi-Fi adapter setup
