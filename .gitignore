@@ -1,0 +1,11 @@
+# Build artifacts (packaging/build-exe.bat, PyInstaller, ESP-IDF)
+dist/
+build/
+.venv-build/
+__pycache__/
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+# Local BDS install / user-supplied material: never commit
+server/
+prod.keys

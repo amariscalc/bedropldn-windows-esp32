@@ -1,0 +1,10 @@
+# Build-time dependencies for the Windows exe (packaging/build-exe.bat,
+# .github/workflows/build-exe.yml). End users need none of these:
+# the exe bundles Python + pyserial + esptool.
+#
+# NOTE: `ldn` is deliberately NOT here. The fixed LDN constants are
+# never bundled into the exe; at runtime the exe downloads the ldn
+# package from PyPI once and AST-parses it (see bedrop_host/secrets.py).
+PyInstaller>=6.0,<7
+pyserial>=3.5
+esptool>=4.8,<6
