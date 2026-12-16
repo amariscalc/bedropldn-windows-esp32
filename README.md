@@ -24,7 +24,10 @@ Notes from real-hardware testing: the successful console was a
 multi-language model. With Minecraft's display language set to
 Japanese, the Payload runner pack fails to load after installation
 ("Failed to load resource pack"); with English display language it
-loads. The pack itself is not bundled. To delete the pack:
+loads. Only the multi-language model, which can switch the display
+language to English, is supported; the Japanese domestic model is
+not supported (its display language cannot be switched to English).
+The pack itself is not bundled. To delete the pack:
 opening Minecraft Settings may crash with an error. In that
 case, delete the Minecraft save data from the console's
 Settings -> Data Management -> Manage Save Data (note: your
@@ -88,9 +91,11 @@ Not yet done / remaining walls:
   version matching against a Switch 1 (no Switch-1-free method is
   established). Never update online: that overshoots to the latest
   version and cannot be undone.
-- Set Minecraft's display language to **English** before joining.
-  With Japanese display language, the Payload runner pack fails to
-  load. To delete the pack: opening Minecraft Settings may
+- Only the multi-language model, which can switch Minecraft's
+  display language to **English**, is supported. The Japanese
+  domestic model is **not supported** (its display language cannot
+  be switched to English, so the Payload runner pack fails to
+  load). Set the display language to English before joining. To delete the pack: opening Minecraft Settings may
   crash with an error. In that case, delete the Minecraft save
   data from the console's Settings -> Data Management -> Manage
   Save Data (note: your worlds will also be deleted).
@@ -224,7 +229,7 @@ Options: `--channel 1|6|11` (default 6), `--world-name`,
 prerequisites include remedies. prod.keys contents and key material
 never appear in logs. Ctrl+C to stop.
 
-Tests (172):
+Tests (187):
 
 ```
 PYTHONPATH=host python -m unittest discover -s tests -v
@@ -239,6 +244,28 @@ version checked; real-hardware readback not yet verified). See
 firmware/bin/README.md for regeneration steps and
 firmware/README.md for build steps and unverified items.
 
+## Persistence (bedropFS-kaihen)
+
+Beyond pack delivery, FS privilege escalation, kaiHEN startup, and
+persistence (semi-untethered: after one install, Play alone reaches
+kaiHEN, no PC/ESP32) are provided by kayvzXD's bedropFS-kaihen.
+This tool does not bundle it. Obtain it yourself from
+https://github.com/kayvzXD/bedropFS-kaihen and point the GUI's
+persistence section at that folder; the GUI validates the prebuilt
+`dist/persist/` artifacts and sends the install/uninstall payload
+to the runner (TCP 9026) while Minecraft shows "Awaiting payload".
+A brick-risk confirmation dialog appears every time.
+
+Warning: bricking is possible; a failed wave may write to an
+unknown heap address and the risk is not zero. Read
+https://github.com/kayvzXD/bedropFS-kaihen/blob/main/BRICK_RISKS.md
+first. Target: firmware 23.0.1 or lower and Minecraft exactly
+26.62, with a cached friend and the kaiHEN files on the SD card.
+
+Not yet verified: a full run has not been tested on the author's
+consoles (the 23.0.1-or-lower units have no cached friend; the
+units with a cached friend are on 23.6.0, out of scope).
+
 ## Credits
 
 - Belopode -- bedROPldn (LDN host method; source of the
@@ -252,6 +279,10 @@ firmware/README.md for build steps and unverified items.
   LDN constants and reference for key derivation (master_key_12 for
   protocol 3)
   https://github.com/kinnay/LDN
+
+- kayvzXD -- bedropFS-kaihen (FS + kaiHEN port and
+  persistence; see its README for upstream credits)
+  https://github.com/kayvzXD/bedropFS-kaihen
 
 This tool's code was written independently, referencing the
 advertiseData format and constants; no bedROP / bedROPldn code was
