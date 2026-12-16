@@ -24,6 +24,8 @@ LDN セッション層、秘密素材の取得まで実装済み。実機では
 表示言語が日本語だと、インストール後に
 「リソースパックの読み込みに失敗しました」となり、
 Payload runner パックが読み込めない。英語表示だと読み込める。
+対象は表示言語を英語にできる多言語版のみで、日本国内版は
+未対応（表示言語を英語にできないため）。
 パック自体は同梱しない。パックを消すとき、Minecraftの
 設定に入るとエラーで落ちる場合がある。その場合は本体の
 設定→データ管理→セーブデータの管理からMinecraftの
@@ -83,9 +85,10 @@ Payload runner パックが読み込めない。英語表示だと読み込め�
   26.62 より下の場合は、Switch 1 との公式ローカルバージョン合わせで
   上げること（Switch 1 なしで上げる方法は現時点で確立していない）。
   オンライン更新は最新版へ行き過ぎて戻せないため使わないこと。
-- Minecraft の表示言語を**英語**にすること。日本語表示だと
+- 対象は表示言語を**英語**にできる多言語版のみ。日本国内版は
+  **未対応**（表示言語を英語にできず、日本語表示だと
   Payload runner パックが読み込めず「リソースパックの読み込みに
-  失敗しました」になる。パックを消したい場合は
+  失敗しました」になる）。参加前に表示言語を英語にすること。パックを消したい場合は
   Minecraftの設定に入るとエラーで落ちる場合がある。
   その場合は本体の設定→データ管理→セーブデータの管理から
   Minecraftのセーブデータを削除する
@@ -219,7 +222,7 @@ python -m bedrop_host --nsa-id <16桁hex> --prod-keys <パス> ^
 前提不足のエラーには対処法が付く。prod.keysの中身や鍵素材は
 ログに出ない。終了はCtrl+C。
 
-テスト（172 件）:
+テスト（187 件）:
 
 ```
 PYTHONPATH=host python -m unittest discover -s tests -v
@@ -234,6 +237,28 @@ ESP32ファームウェアは同梱済み
 firmware/bin/README.md、ビルド手順・未検証事項は
 firmware/README.md参照。
 
+## 常駐化（bedropFS-kaihen）
+
+パック導入の先、FS権限昇格・kaiHEN起動・常駐化（一度入れれば
+次回からはPlayだけでkaiHENまで進み、PC／ESP32不要）は
+kayvzXDさんのbedropFS-kaihenが担います。このツールは同梱しません。
+https://github.com/kayvzXD/bedropFS-kaihen から自分で取得し、
+GUIの常駐化セクションでそのフォルダを指定してください。
+GUIはビルド済み`dist/persist/`成果物を検証し、Minecraftが
+「Awaiting payload」表示の間にインストール／解除ペイロードを
+runner（TCP 9026）へ送ります。ブリックリスク確認ダイアログは
+毎回出ます。
+
+警告: ブリックの可能性があります。失敗したwaveはヒープの未知の
+アドレスに書き込む場合があり、リスクはゼロではありません。必ず
+https://github.com/kayvzXD/bedropFS-kaihen/blob/main/BRICK_RISKS.md
+を読んでください。対象はFW 23.0.1以下＋Minecraft 26.62ちょうど、
+キャッシュ済みフレンドとSDカード内のkaiHENファイルが前提です。
+
+未検証: かずまの本体では完走テストができていません
+（23.0.1以下機にフレンドキャッシュがなく、フレンドキャッシュの
+ある機は23.6.0で対象外）。
+
 ## クレジット
 
 - Belopode — bedROPldn（LDN ホスト方式、advertiseData 形式・定数の出典）
@@ -245,6 +270,10 @@ firmware/README.md参照。
 - kinnay / Yannik — ldn パッケージ（GPL-3.0）。固定 LDN 定数の
   取得元であり、鍵導出方式（protocol 3 で master_key_12）の参照
   https://github.com/kinnay/LDN
+
+- kayvzXD — bedropFS-kaihen（FS＋kaiHEN移植・常駐化。
+  上流クレジットは同リポジトリのREADME参照）
+  https://github.com/kayvzXD/bedropFS-kaihen
 
 本ツールのコードは、advertiseData の形式と定数を参考に独立に
 書かれたもので、bedROP / bedROPldn のコードはコピーしていない。
