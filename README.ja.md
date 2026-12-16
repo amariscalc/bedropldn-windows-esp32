@@ -9,7 +9,7 @@ ESP32-S3（LDN AP + UDP 中継）と Windows アプリ（BDS 管理 + 中継 + G
 で置き換えることを目指す。改造済み Switch 1 なしで、Switch 2
 （Minecraft v26.62）へ bedROP を配るためのツール。
 
-![GUI](docs/screenshot.png)
+![GUI](docs/screenshot-ja.png)
 
 ## 現在の状態
 
