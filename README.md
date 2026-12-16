@@ -24,9 +24,11 @@ Notes from real-hardware testing: the successful console was a
 multi-language model. With Minecraft's display language set to
 Japanese, the Payload runner pack fails to load after installation
 ("Failed to load resource pack"); with English display language it
-loads. The pack itself is not bundled. Delete the pack from
-Settings -> Storage (the Global Resources screen has no delete
-button).
+loads. The pack itself is not bundled. To delete the pack:
+opening Minecraft Settings may crash with an error. In that
+case, delete the Minecraft save data from the console's
+Settings -> Data Management -> Manage Save Data (note: your
+worlds will also be deleted).
 
 Implemented:
 - advertiseData (240 bytes) builder and NSA ID validation
@@ -88,8 +90,10 @@ Not yet done / remaining walls:
   version and cannot be undone.
 - Set Minecraft's display language to **English** before joining.
   With Japanese display language, the Payload runner pack fails to
-  load. Delete the pack from Settings -> Storage (the Global
-  Resources screen has no delete button).
+  load. To delete the pack: opening Minecraft Settings may
+  crash with an error. In that case, delete the Minecraft save
+  data from the console's Settings -> Data Management -> Manage
+  Save Data (note: your worlds will also be deleted).
 - `prod.keys` from your own Switch 1 (supply it yourself; not
   bundled. The tool only takes the file path and never logs its
   contents)
@@ -176,8 +180,11 @@ Normally everything is done from the GUI:
    Wireless in Minecraft on the Switch 2, join the world that
    appears, receive the pack, and leave the world. Stop hosting
    from the GUI. (With Japanese display language, the Payload
-   runner pack fails to load. Delete it from Settings -> Storage;
-   the Global Resources screen has no delete button.)
+   runner pack fails to load. To delete the pack: opening
+   Minecraft Settings may crash with an error. In that case,
+   delete the Minecraft save data from the console's Settings ->
+   Data Management -> Manage Save Data; note that your worlds
+   will also be deleted.)
 
 The GUI switches between Japanese and English and has "Hosting" and
 "Guide" tabs. Links in the guide open in the browser, and the
