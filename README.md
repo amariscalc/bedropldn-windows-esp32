@@ -24,9 +24,9 @@ Notes from real-hardware testing: the successful console was a
 multi-language model. With Minecraft's display language set to
 Japanese, the Payload runner pack fails to load after installation
 ("Failed to load resource pack"); with English display language it
-loads. Only the multi-language model, which can switch the display
+loads. In this pre-release, only the multi-language model, which can switch the display
 language to English, is supported; the Japanese domestic model is
-not supported (its display language cannot be switched to English).
+not supported yet (instructions planned for the stable release) (its display language cannot be switched to English).
 The pack itself is not bundled. To delete the pack:
 opening Minecraft Settings may crash with an error. In that
 case, delete the Minecraft save data from the console's
@@ -91,9 +91,9 @@ Not yet done / remaining walls:
   version matching against a Switch 1 (no Switch-1-free method is
   established). Never update online: that overshoots to the latest
   version and cannot be undone.
-- Only the multi-language model, which can switch Minecraft's
+- In this pre-release, only the multi-language model, which can switch Minecraft's
   display language to **English**, is supported. The Japanese
-  domestic model is **not supported** (its display language cannot
+  domestic model is **not supported in this pre-release** (instructions planned for the stable release) (its display language cannot
   be switched to English, so the Payload runner pack fails to
   load). Set the display language to English before joining. To delete the pack: opening Minecraft Settings may
   crash with an error. In that case, delete the Minecraft save
@@ -111,18 +111,19 @@ Not yet done / remaining walls:
 - The world + resource pack (get them yourself from the bedROP /
   bedROPldn releases; not bundled)
 
-bedROP itself has no FS port yet, so it does not reach kaiHEN.
-This tool's value is in preserving the entry point.
+Pack delivery preserves the entry point. The FS privilege
+escalation, kaiHEN startup, and persistence beyond that are
+provided by kayvzXD's bedropFS-kaihen; see "Persistence
+(bedropFS-kaihen)" below.
 
 ## Distribution form (exe)
 
 Distribution is the exe form: extract
 `bedrop-ldn-host-windows.zip` and double-click
-`bedrop-ldn-host.exe` (no Python or ESP-IDF needed; pyserial,
+`bedrop-ldn-host.exe` (no Python needed; pyserial,
 esptool, and the firmware binary are bundled). Firmware images are
 searched next to the exe in `firmware/bin/` and inside the bundle
-(`sys._MEIPASS`); an image saved from a board is written next to the
-exe. BDS and the `ldn` cache live in the user folder
+(`sys._MEIPASS`); BDS and the `ldn` cache live in the user folder
 (`%LOCALAPPDATA%\bedropldn-windows-esp32\`). Not bundled: the `ldn`
 package / fixed LDN constants (fetched from PyPI on first use),
 prod.keys, the world/pack, and BDS.
@@ -131,7 +132,7 @@ prod.keys, the world/pack, and BDS.
 
 The distribution folder contains `bedrop-esptool-helper.exe` next to
 `bedrop-ldn-host.exe` (the GUI). It is **required** for the exe
-form's "Flash firmware" button (and "Save firmware from board"):
+form's "Flash firmware" button:
 delete it and flashing no longer works. You never double-click it
 yourself; the GUI launches it automatically when flashing, so keep
 it in the same folder as the GUI exe.
@@ -177,8 +178,7 @@ Normally everything is done from the GUI:
 2. Connect the ESP32-S3 to the native USB socket (not the UART
    socket). The port is auto-detected; use "Refresh" or manual
    selection if it picks the wrong one.
-3. Press "Flash firmware" (bundled 0.1.0-bedrop binary, no ESP-IDF
-   needed; if it fails, retry while holding BOOT).
+3. Press "Flash firmware" (bundled 0.2.0-bedrop binary; if it fails, retry while holding BOOT).
 4. Set prod.keys, the world folder (bedROPldn's `save`), the
    friend's NSA ID, and the channel, then press "Start hosting".
 5. Set Minecraft's display language to English. Then open Local
@@ -229,19 +229,16 @@ Options: `--channel 1|6|11` (default 6), `--world-name`,
 prerequisites include remedies. prod.keys contents and key material
 never appear in logs. Ctrl+C to stop.
 
-Tests (187):
+Tests (202):
 
 ```
 PYTHONPATH=host python -m unittest discover -s tests -v
 ```
 
 The ESP32 firmware is bundled
-(firmware/bin/bedrop-firmware-0.1.0-bedrop.bin merged image plus
+(firmware/bin/bedrop-firmware-0.2.0-bedrop.bin merged image plus
 the original trio) and can be written with the GUI's "Flash
-firmware" button (no ESP-IDF needed). "Save firmware from board"
-reads an image back from an already-flashed board (NVS scrubbed,
-version checked; real-hardware readback not yet verified). See
-firmware/bin/README.md for regeneration steps and
+firmware" button. firmware/bin/README.md for regeneration steps and
 firmware/README.md for build steps and unverified items.
 
 ## Persistence (bedropFS-kaihen)
@@ -255,6 +252,16 @@ persistence section at that folder; the GUI validates the prebuilt
 `dist/persist/` artifacts and sends the install/uninstall payload
 to the runner (TCP 9026) while Minecraft shows "Awaiting payload".
 A brick-risk confirmation dialog appears every time.
+
+Two send methods: **ESP32 offline** (recommended) -- with the new
+firmware (0.2.0-bedrop) flashed, press "Start offline AP" in the
+GUI and the ESP32 raises an isolated AP (SSID `bedrop-offline`,
+password `bedrop1234`, DHCP, no NAT). Join the console to that
+SSID and the payload is relayed PC -> USB -> ESP32 -> console:9026
+without the console ever touching the internet (the
+DHCP-assigned IP fills into the GUI automatically; exclusive with
+LDN hosting). Or normal LAN (PC and console on the same LAN).
+The offline send is unverified on real hardware.
 
 Warning: bricking is possible; a failed wave may write to an
 unknown heap address and the risk is not zero. Read
