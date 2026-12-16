@@ -9,7 +9,7 @@ with an ESP32-S3 (LDN access point + UDP relay) and a Windows app
 (BDS management + relay + GUI), so bedROP can be delivered to a
 Switch 2 (Minecraft v26.62) without a modded Switch 1 host.
 
-![GUI](docs/screenshot.png)
+![GUI](docs/screenshot-en.png)
 
 ## Current status
 
