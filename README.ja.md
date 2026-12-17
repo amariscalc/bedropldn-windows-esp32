@@ -1,3 +1,5 @@
+> **ESP32-S2 Mini port**: このフォークは LOLIN S2 Mini (ESP32-S2FN4R2) 向けです。フラッシュ手順と要件は [docs/s2-mini-port.md](docs/s2-mini-port.md) と README.md を参照してください。以下は元の ESP32-S3 向け説明です。
+
 # bedropldn-windows-esp32
 
 [English](README.md) | 日本語
