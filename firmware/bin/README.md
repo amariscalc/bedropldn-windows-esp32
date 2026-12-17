@@ -70,3 +70,7 @@ python -m esptool --chip esp32s3 merge_bin -o bin\bedrop-firmware-0.2.0-bedrop.b
   再試行してください。
 - ファームウェアに秘密情報は含まれません（鍵はホストから
   セッションごとに受け取りRAMのみ）。
+
+## ESP32-S2 Mini
+
+`bedrop-firmware-s2-0.2.0-bedrop.bin` is a merged image for the LOLIN S2 Mini (ESP32-S2FN4R2, 4 MB flash, 2 MB PSRAM). Flash at `0x0` with esptool `--chip esp32s2`.

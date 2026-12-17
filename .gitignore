@@ -9,3 +9,12 @@ firmware/sdkconfig.old
 # Local BDS install / user-supplied material: never commit
 server/
 prod.keys
+
+# ESP-IDF managed deps / lockfile (se regeneran)
+firmware/managed_components/
+firmware/dependencies.lock
+
+# Backups locales
+*.bak
+*.s3bak
+*.pre*

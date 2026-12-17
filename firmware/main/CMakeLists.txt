@@ -9,6 +9,5 @@ idf_component_register(
         "udp_relay.c"
         "tcp_relay.c"
     INCLUDE_DIRS "."
-    REQUIRES esp_wifi esp_netif esp_event nvs_flash lwip driver esp_driver_usb_serial_jtag esp_timer heap esp_common
+    REQUIRES esp_wifi esp_netif esp_event nvs_flash lwip driver esp_tinyusb esp_timer heap esp_common
 )
-

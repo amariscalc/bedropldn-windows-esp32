@@ -148,6 +148,11 @@ class SerialTransport:
         import serial  # pyserial, Windows host dependency
 
         self._serial = serial.Serial(port, baudrate, timeout=0.1)
+        # Flush any stale bytes the firmware may have accumulated before
+        # the port was opened (e.g. from DTR/RTS toggling): a bare 0x00
+        # delimiter makes the firmware's COBS decoder drop the garbage.
+        self._serial.write(b"\x00")
+        self._serial.flush()
 
     def write(self, data: bytes) -> None:
         self._serial.write(data)

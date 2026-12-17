@@ -601,7 +601,7 @@ static void patch_timer_cb(void *arg)
     // Run the heap scan + logging on a real task stack, not the
     // esp_timer task (default 3584 B; vsnprintf alone is heavy).
     if (xTaskCreatePinnedToCore(patch_task, "wpa_patch", 8192, NULL,
-                                9, NULL, 1) != pdPASS) {
+                                9, NULL, tskNO_AFFINITY) != pdPASS) {
         usb_link_log("hostap patch task create failed, running inline");
         hostap_neutralize_wpa_sm();
         hostap_patch_conf_wpa(0, "delayed-after-assoc");
@@ -966,7 +966,7 @@ esp_err_t radio_ap_init(void)
         return ESP_ERR_NO_MEM;
     }
     if (xTaskCreatePinnedToCore(mgmt_task, "mgmt_assoc", 4096, NULL, 9,
-                                NULL, 1) != pdPASS) {
+                                NULL, tskNO_AFFINITY) != pdPASS) {
         return ESP_ERR_NO_MEM;
     }
     ESP_ERROR_CHECK(esp_netif_init());
@@ -1294,7 +1294,7 @@ esp_err_t radio_ap_set_advertisement(const uint8_t *frame, size_t len,
     xSemaphoreGive(s_adv_mutex);
     if (s_adv_task == NULL) {
         BaseType_t ok = xTaskCreatePinnedToCore(adv_task, "adv_tx", 4096,
-                                                NULL, 8, &s_adv_task, 1);
+                                                NULL, 8, &s_adv_task, tskNO_AFFINITY);
         if (ok != pdPASS) {
             return ESP_ERR_NO_MEM;
         }

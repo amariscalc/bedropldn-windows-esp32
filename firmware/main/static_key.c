@@ -81,7 +81,7 @@ esp_err_t static_key_set_data_key(const uint8_t key[STATIC_KEY_LEN])
     // report the result via EVT_LOG.
     usb_link_log("set_data_key: spawning group key task");
     BaseType_t ok = xTaskCreatePinnedToCore(group_key_task, "grp_key",
-                                            4096, NULL, 5, NULL, 1);
+                                            4096, NULL, 5, NULL, tskNO_AFFINITY);
     return ok == pdPASS ? ESP_OK : ESP_ERR_NO_MEM;
 }
 
@@ -218,7 +218,7 @@ esp_err_t static_key_install_pairwise_async(const uint8_t mac[6])
         s_key_queue = xQueueCreate(KEY_QUEUE_LEN, 6);
         if (s_key_mutex == NULL || s_key_queue == NULL ||
             xTaskCreatePinnedToCore(key_worker_task, "key_inst", 4096,
-                                    NULL, 6, NULL, 1) != pdPASS) {
+                                    NULL, 6, NULL, tskNO_AFFINITY) != pdPASS) {
             return ESP_ERR_NO_MEM;
         }
     }
