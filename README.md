@@ -303,3 +303,7 @@ To be released under GPL-3.0 (matching bedROPldn). The full LICENSE
 text will be bundled when preparing the public release. prod.keys,
 Nintendo firmware, game dumps, and the world/pack are never bundled
 or redistributed in any form.
+
+## ESP32-S2 Mini port
+
+A port for the LOLIN S2 Mini (ESP32-S2FN4R2) is available: see [docs/s2-mini-port.md](docs/s2-mini-port.md).
