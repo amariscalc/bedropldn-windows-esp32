@@ -65,7 +65,10 @@ class ResourcesTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.base = Path(self.tmp.name)
+        # resolve(): Windows runners hand out 8.3 short paths
+        # (RUNNER~1) while exe_dir() resolves to the long form
+        # (runneradmin); normalise so comparisons match.
+        self.base = Path(self.tmp.name).resolve()
         self.exe_dir = self.base / "dist"
         self.meipass = self.base / "meipass"
         self.exe_dir.mkdir()
@@ -115,7 +118,8 @@ class FlashFrozenTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.base = Path(self.tmp.name)
+        # resolve(): see ResourcesTest (Windows 8.3 short paths).
+        self.base = Path(self.tmp.name).resolve()
         self.exe_dir = self.base / "dist"
         self.meipass = self.base / "meipass"
         self.exe_dir.mkdir()
