@@ -1,3 +1,12 @@
+> **ESP32-S2 Mini port (LOLIN S2 Mini / ESP32-S2FN4R2)**
+> このフォークは ESP32-S2 Mini 向けに移植されています。フラッシュ手順・要件・検証済み構成は
+> [docs/s2-mini-port.md](docs/s2-mini-port.md) と [README.md](README.md) を参照してください。
+> 以下は元の ESP32-S3 向け説明です（参考として残しています）。
+>
+> This fork targets the ESP32-S2 Mini. For S2 Mini flashing, requirements and verified configuration see
+> [docs/s2-mini-port.md](docs/s2-mini-port.md) and [README.md](README.md).
+> The text below is the original ESP32-S3 documentation, kept for reference.
+
 # 実機検証チェックリスト（2026-12-15 02:00 JST 更新）
 
 ## 01:48 JST 追記: 対象個体3台ともアカウント未連携で確定
