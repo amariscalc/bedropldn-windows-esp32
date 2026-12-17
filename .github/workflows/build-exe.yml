@@ -82,8 +82,9 @@ jobs:
       - name: Smoke test (bundled esptool, firmware lookup)
         shell: pwsh
         run: |
-          & dist/bedrop-ldn-host/bedrop-ldn-host.exe --internal-esptool version
-          if ($LASTEXITCODE -ne 0) { throw "bundled esptool failed" }
+          $esptoolOutput = & dist/bedrop-ldn-host/bedrop-ldn-host.exe --internal-esptool version | Out-String
+          Write-Host $esptoolOutput
+          if ($esptoolOutput -notmatch 'esptool') { throw "bundled esptool output did not contain 'esptool'" }
           & dist/bedrop-ldn-host/bedrop-ldn-host.exe --self-test
           if ($LASTEXITCODE -ne 0) { throw "self-test failed" }
       - name: Zip distribution
